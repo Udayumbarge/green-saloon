@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Saloon – Mysuru's Trusted Barber</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #1a4a2e;
+    --green-mid: #2d7a4a;
+    --green-light: #e6f4ed;
+    --green-border: #b8dfc9;
+    --green-accent: #25d366;
+    --text: #1a1a1a;
+    --text-muted: #5a6a60;
+    --bg: #f7fdf9;
+    --white: #ffffff;
+    --border: #dde8e2;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--green-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 2px 12px rgba(26,74,46,0.18);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+  }
+
+  .nav-logo svg { flex-shrink: 0; }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+  }
+
+  .nav-book-btn {
+    background: white !important;
+    color: var(--green-dark) !important;
+    font-weight: 600 !important;
+  }
+
+  .nav-book-btn:hover {
+    background: #e6f4ed !important;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-dark);
+    color: white;
+    padding: 64px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 span { color: #7cd99a; }
+
+  .hero p {
+    font-size: 16px;
+    opacity: 0.82;
+    margin-bottom: 32px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    background: white;
+    color: var(--green-dark);
+    border: none;
+    padding: 13px 26px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    padding: 13px 26px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.8); }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 48px;
+    position: relative;
+    z-index: 1;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat .num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #7cd99a;
+  }
+
+  .hero-stat .lbl {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 52px 24px; }
+  section:nth-child(even) { background: white; }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .section-head .eyebrow {
+    display: inline-block;
+    color: var(--green-mid);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  .service-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 14px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: default;
+    position: relative;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(26,74,46,0.1);
+    border-color: var(--green-border);
+  }
+
+  .svc-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .svc-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .svc-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green-dark);
+  }
+
+  .svc-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .svc-badge {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--green-dark);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── BOOKING ── */
+  #book { background: var(--green-light); }
+
+  .booking-card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--green-border);
+    padding: 32px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .form-group select,
+  .form-group input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-size: 15px;
+    color: var(--text);
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+  }
+
+  .form-group select:focus,
+  .form-group input:focus {
+    border-color: var(--green-mid);
+    box-shadow: 0 0 0 3px rgba(45,122,74,0.1);
+  }
+
+  .slot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .slot {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    background: white;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .slot:hover:not(.booked) {
+    border-color: var(--green-mid);
+    color: var(--green-dark);
+    background: var(--green-light);
+  }
+
+  .slot.active {
+    background: var(--green-dark);
+    color: white;
+    border-color: var(--green-dark);
+  }
+
+  .slot.booked {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  .book-submit {
+    width: 100%;
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .book-submit:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+  .book-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 12px;
+  }
+
+  .book-note a { color: var(--green-dark); font-weight: 600; text-decoration: none; }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .review-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: box-shadow 0.2s;
+  }
+
+  .review-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+
+  .stars { color: #f0a500; font-size: 15px; margin-bottom: 8px; }
+
+  .review-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .reviewer-date { font-size: 11px; color: var(--text-muted); }
+
+  .rating-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .big-rating .num { font-size: 52px; font-weight: 800; color: var(--green-dark); line-height: 1; }
+  .big-rating .stars { font-size: 20px; margin: 4px 0; }
+  .big-rating .count { font-size: 13px; color: var(--text-muted); }
+
+  /* ── INFO / MAP ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .info-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .info-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-card h3 .icon { font-size: 18px; }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .info-row .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .info-row .lbl { font-size: 12px; color: var(--text-muted); }
+  .info-row .val { font-size: 14px; color: var(--text); font-weight: 500; }
+
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr td { padding: 5px 0; font-size: 13px; }
+  .hours-table tr td:first-child { color: var(--text-muted); }
+  .hours-table tr td:last-child { text-align: right; font-weight: 600; color: var(--text); }
+  .hours-table tr.today td { color: var(--green-dark); }
+
+  .open-pill {
+    display: inline-block;
+    background: #d4f0dd;
+    color: #0e5c2a;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .loyalty-box {
+    background: var(--green-light);
+    border: 1px solid var(--green-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .loyalty-icon { font-size: 40px; }
+
+  .loyalty-text h3 { font-size: 16px; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+  .loyalty-text p { font-size: 13px; color: var(--text-muted); }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .gallery-item {
+    background: var(--green-light);
+    border-radius: var(--radius);
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: var(--green-dark);
+    border: 1px dashed var(--green-border);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .gallery-item:hover { background: #cde8d6; transform: scale(1.02); }
+  .gallery-item .gallery-lbl { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.75);
+    padding: 36px 24px 80px;
+    text-align: center;
+  }
+
+  footer .logo { color: white; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  footer .tagline { font-size: 13px; margin-bottom: 18px; }
+
+  footer .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  footer .footer-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  footer .footer-links a:hover { color: white; }
+
+  footer .copyright { font-size: 12px; opacity: 0.5; }
+
+  /* ── WHATSAPP FLOATING BUTTON ── */
+  .wa-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .wa-bubble {
+    background: white;
+    color: var(--text);
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 14px 14px 4px 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    max-width: 210px;
+    line-height: 1.4;
+    position: relative;
+    animation: popIn 0.4s ease 1s both;
+  }
+
+  .wa-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    right: 14px;
+    width: 12px;
+    height: 12px;
+    background: white;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  .wa-bubble strong { color: var(--green-dark); }
+  .wa-close {
+    position: absolute;
+    top: 4px; right: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+    cursor: pointer;
+    line-height: 1;
+    background: none;
+    border: none;
+    padding: 0 2px;
+  }
+
+  .wa-btn {
+    width: 58px;
+    height: 58px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.8) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.75); }
+  }
+
+  .wa-btn { animation: pulse 2.5s ease-in-out infinite; }
+
+  /* ── WAIT TIME BANNER ── */
+  .wait-banner {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 9px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .wait-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: blink 1.5s infinite; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px; left: 0; right: 0;
+      background: var(--green-dark);
+      padding: 12px 16px 16px;
+      gap: 4px;
+      z-index: 99;
+    }
+    .nav-links.open a { padding: 10px 14px; border-radius: var(--radius-sm); }
+    .hamburger { display: flex; }
+
+    .info-grid { grid-template-columns: 1fr; }
+    .hero { padding: 44px 20px 52px; }
+    .booking-card { padding: 20px; }
+    section { padding: 40px 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 2v4M6 14v8M18 2v8M18 18v4M6 6a6 6 0 0 0 12 0"/>
+    </svg>
+    Green Saloon
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#info">Find Us</a></li>
+    <li><a href="#book" class="nav-book-btn">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- LIVE WAIT BANNER -->
+<div class="wait-banner">
+  <div class="wait-dot"></div>
+  <span>Open now · Walk-in wait time: <strong style="color:var(--green-dark)">~10 minutes</strong></span>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">✂ Mysuru's Trusted Barber</div>
+  <h1>Look Sharp,<br><span>Feel Confident</span></h1>
+  <p>Expert cuts, clean shaves &amp; relaxing facials. Walk-ins always welcome.</p>
+  <div class="hero-btns">
+    <a href="#book" class="btn-primary">
+      📅 Book Appointment
+    </a>
+    <a href="tel:8073075007" class="btn-outline">
+      📞 Call Us Now
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">4.8★</div><div class="lbl">Google Rating</div></div>
+    <div class="hero-stat"><div class="num">500+</div><div class="lbl">Happy Customers</div></div>
+    <div class="hero-stat"><div class="num">8+</div><div class="lbl">Years in Mysuru</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">✂ What we offer</div>
+      <h2>Our Services &amp; Prices</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="svc-badge">⭐ Popular</span>
+        <div class="svc-icon">✂️</div>
+        <div class="svc-name">Haircut</div>
+        <div class="svc-price">₹120</div>
+        <div class="svc-time">20–30 min</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🪒</div>
+        <div class="svc-name">Clean Shave</div>
+        <div class="svc-price">₹60</div>
+        <div class="svc-time">15 min</div>
+      </div>
+      <div class="service-card">
+        <span class="svc-badge">💰 Best Value</span>
+        <div class="svc-icon">💈</div>
+        <div class="svc-name">Hair + Shave</div>
+        <div class="svc-price">₹180</div>
+        <div class="svc-time">45 min</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">✨</div>
+        <div class="svc-name">Facial</div>
+        <div class="svc-price">₹200</div>
+        <div class="svc-time">30 min</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🎨</div>
+        <div class="svc-name">Hair Colour</div>
+        <div class="svc-price">₹350+</div>
+        <div class="svc-time">60 min</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">💆</div>
+        <div class="svc-name">Head Massage</div>
+        <div class="svc-price">₹100</div>
+        <div class="svc-time">20 min</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">👦</div>
+        <div class="svc-name">Kids Cut</div>
+        <div class="svc-price">₹60</div>
+        <div class="svc-time">15 min</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🧴</div>
+        <div class="svc-name">D-Tan / Clean Up</div>
+        <div class="svc-price">₹250</div>
+        <div class="svc-time">40 min</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="background:white; padding:40px 24px;">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">📸 Our work</div>
+      <h2>Style Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">✂️<span class="gallery-lbl">Classic Cut</span></div>
+      <div class="gallery-item">🧔<span class="gallery-lbl">Beard Style</span></div>
+      <div class="gallery-item">💈<span class="gallery-lbl">Fade Cut</span></div>
+      <div class="gallery-item">💆<span class="gallery-lbl">Massage</span></div>
+      <div class="gallery-item">✨<span class="gallery-lbl">Facial</span></div>
+      <div class="gallery-item">🎨<span class="gallery-lbl">Colour</span></div>
+    </div>
+    <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:16px;">Replace these with real photos of your work — customers decide faster when they can see results</p>
+  </div>
+</section>
+
+<!-- BOOK APPOINTMENT -->
+<section id="book">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">📅 Easy booking</div>
+      <h2>Book Your Appointment</h2>
+    </div>
+    <div class="booking-card">
+      <div class="form-group">
+        <label>Choose Service</label>
+        <select id="svcSelect">
+          <option value="Haircut - ₹120">✂️ Haircut — ₹120</option>
+          <option value="Clean Shave - ₹60">🪒 Clean Shave — ₹60</option>
+          <option value="Hair + Shave - ₹180">💈 Hair + Shave — ₹180</option>
+          <option value="Facial - ₹200">✨ Facial — ₹200</option>
+          <option value="Hair Colour - ₹350+">🎨 Hair Colour — ₹350+</option>
+          <option value="Head Massage - ₹100">💆 Head Massage — ₹100</option>
+          <option value="Kids Cut - ₹60">👦 Kids Cut — ₹60</option>
+          <option value="D-Tan / Clean Up - ₹250">🧴 D-Tan / Clean Up — ₹250</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="dateInput">
+      </div>
+      <div class="form-group">
+        <label>Pick a Time Slot</label>
+        <div class="slot-grid" id="slotGrid">
+          <div class="slot booked">9:00 AM</div>
+          <div class="slot booked">9:30 AM</div>
+          <div class="slot" onclick="selectSlot(this)">10:00 AM</div>
+          <div class="slot" onclick="selectSlot(this)">10:30 AM</div>
+          <div class="slot" onclick="selectSlot(this)">11:00 AM</div>
+          <div class="slot" onclick="selectSlot(this)">11:30 AM</div>
+          <div class="slot" onclick="selectSlot(this)">12:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">2:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">2:30 PM</div>
+          <div class="slot" onclick="selectSlot(this)">3:00 PM</div>
+          <div class="slot booked">4:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">4:30 PM</div>
+          <div class="slot" onclick="selectSlot(this)">5:00 PM</div>
+          <div class="slot" onclick="selectSlot(this)">5:30 PM</div>
+          <div class="slot" onclick="selectSlot(this)">6:00 PM</div>
+          <div class="slot booked">7:00 PM</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="custName" placeholder="e.g. Ravi Kumar">
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="custPhone" placeholder="Your 10-digit mobile number">
+      </div>
+      <a id="waBookBtn" href="#" class="book-submit" onclick="return bookViaWA(event)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Confirm Booking via WhatsApp
+      </a>
+      <p class="book-note">Or call us directly: <a href="tel:8073075007">80730 75007</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:white;">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">⭐ What people say</div>
+      <h2>Customer Reviews</h2>
+    </div>
+    <div class="rating-summary">
+      <div class="big-rating">
+        <div class="num">4.8</div>
+        <div class="stars">★★★★★</div>
+        <div class="count">Based on 120+ reviews</div>
+      </div>
+      <div>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:10px;">Happy with your haircut?</p>
+        <a href="https://wa.me/918073075007?text=Hi%20Green%20Saloon!%20I%20just%20had%20a%20great%20experience%20and%20wanted%20to%20share." class="btn-primary" style="background:var(--green-dark);color:white;font-size:13px;padding:10px 18px;" target="_blank">Share Your Experience</a>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Best haircut in Mysuru! The barbers here are very skilled and the place is always clean. Prices are very reasonable too. Highly recommend Green Saloon!"</p>
+        <div class="reviewer">
+          <div class="avatar">RK</div>
+          <div>
+            <div class="reviewer-name">Ravi Kumar</div>
+            <div class="reviewer-date">2 weeks ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Been coming here for 2 years. Always consistent, very professional. The head massage is so relaxing after a long day. Will never go anywhere else!"</p>
+        <div class="reviewer">
+          <div class="avatar">SB</div>
+          <div>
+            <div class="reviewer-name">Suresh B.</div>
+            <div class="reviewer-date">1 month ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Booked online and it was super easy. My son loved his haircut! The staff are very friendly and patient with kids. 10/10 would recommend."</p>
+        <div class="reviewer">
+          <div class="avatar">AM</div>
+          <div>
+            <div class="reviewer-name">Anand M.</div>
+            <div class="reviewer-date">3 weeks ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO / CONTACT -->
+<section id="info">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">📍 Visit us</div>
+      <h2>Find Us</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3><span class="icon">📍</span> Location &amp; Contact</h3>
+        <div class="info-row">
+          <span class="icon">🏠</span>
+          <div>
+            <div class="lbl">Address</div>
+            <div class="val">Green Saloon, [Your Street], Mysuru, Karnataka</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="icon">📞</span>
+          <div>
+            <div class="lbl">Phone / WhatsApp</div>
+            <div class="val"><a href="tel:8073075007" style="color:var(--green-dark);text-decoration:none;">80730 75007</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="icon">🗺️</span>
+          <div>
+            <div class="lbl">Get directions</div>
+            <div class="val"><a href="https://maps.google.com/?q=Green+Saloon+Mysuru" target="_blank" style="color:var(--green-dark);">Open in Google Maps →</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3><span class="icon">🕐</span> Working Hours</h3>
+        <span class="open-pill">🟢 Open Now</span>
+        <table class="hours-table">
+          <tr class="today"><td>Monday</td><td>9:00 AM – 8:00 PM</td></tr>
+          <tr><td>Tuesday</td><td>9:00 AM – 8:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>9:00 AM – 8:00 PM</td></tr>
+          <tr><td>Thursday</td><td>9:00 AM – 8:00 PM</td></tr>
+          <tr><td>Friday</td><td>9:00 AM – 8:00 PM</td></tr>
+          <tr><td>Saturday</td><td>9:00 AM – 8:00 PM</td></tr>
+          <tr><td>Sunday</td><td>10:00 AM – 6:00 PM</td></tr>
+        </table>
+      </div>
+
+      <div class="loyalty-box">
+        <div class="loyalty-icon">🎁</div>
+        <div class="loyalty-text">
+          <h3>Loyalty Reward — Every 5th Visit is FREE!</h3>
+          <p>Visit us regularly and get rewarded. Show this page at the counter to stamp your loyalty card. Bring a friend and both of you get <strong>₹20 off</strong> your next visit!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Embedded map placeholder -->
+    <div style="margin-top:20px; background:white; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31334.19!2d76.6394!3d12.2958!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baf70381d572ef9%3A0x2b89abad6c0a1cda!2sMysuru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1"
+        width="100%"
+        height="220"
+        style="border:0; display:block;"
+        allowfullscreen=""
+        loading="lazy"
+        title="Green Saloon location map">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">✂ Green Saloon</div>
+  <div class="tagline">Mysuru's trusted barber since years · Look sharp, feel confident</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#book">Book Appointment</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#info">Find Us</a>
+    <a href="tel:8073075007">80730 75007</a>
+  </div>
+  <div class="copyright">© 2026 Green Saloon, Mysuru. All rights reserved.</div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-bubble" id="waBubble">
+    <button class="wa-close" onclick="closeWaBubble()" aria-label="Close">✕</button>
+    👋 <strong>Hi! Book your slot</strong> with Green Saloon — we reply in minutes!
+  </div>
+  <a class="wa-btn"
+     href="https://wa.me/918073075007?text=Hi%20Green%20Saloon!%20I%27d%20like%20to%20book%20an%20appointment%20%F0%9F%92%88"
+     target="_blank"
+     rel="noopener"
+     aria-label="Chat with Green Saloon on WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  // Set today's date as default for booking
+  const dateInput = document.getElementById('dateInput');
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2,'0');
+  const dd = String(today.getDate()).padStart(2,'0');
+  dateInput.value = yyyy + '-' + mm + '-' + dd;
+  dateInput.min = yyyy + '-' + mm + '-' + dd;
+
+  // Slot selection
+  function selectSlot(el) {
+    if (el.classList.contains('booked')) return;
+    document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // WhatsApp booking
+  function bookViaWA(e) {
+    e.preventDefault();
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const service = document.getElementById('svcSelect').value;
+    const date = document.getElementById('dateInput').value;
+    const activeSlot = document.querySelector('.slot.active');
+
+    if (!name) { alert('Please enter your name.'); return false; }
+    if (!phone || phone.length < 10) { alert('Please enter a valid mobile number.'); return false; }
+    if (!activeSlot) { alert('Please select a time slot.'); return false; }
+
+    const time = activeSlot.textContent;
+    const msg = `Hi Green Saloon! 💈 I'd like to book an appointment.\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n✂️ Service: ${service}\n📅 Date: ${date}\n🕐 Time: ${time}\n\nPlease confirm my booking. Thank you!`;
+    const waUrl = 'https://wa.me/918073075007?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank');
+    return false;
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // WhatsApp bubble close
+  function closeWaBubble() {
+    document.getElementById('waBubble').style.display = 'none';
+  }
+
+  // Auto-hide bubble after 8 seconds
+  setTimeout(() => {
+    const b = document.getElementById('waBubble');
+    if (b) b.style.display = 'none';
+  }, 8000);
+</script>
+
+</body>
+</html>
